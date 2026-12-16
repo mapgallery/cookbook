@@ -463,8 +463,6 @@ Deze techniek is vooral handig bij datasets met veel polygonen, zoals gebouwen o
 }
 ```
 
-<!-- TODO: afbeelding -->
-
 Bevat je dataset alleen vlakken? Dan kun je die vlakken bij uitzoomen toch als punten tonen. Je hebt dan geen aparte puntdata nodig. Met de eigenschap `geometry` geef je aan dat het symbool niet op het vlak zelf getekend wordt, maar als punt.
 
 Tot een schaal van 1:500.000 zie je de vlakken. Zoom je verder uit, dan krijgt elk vlak één punt. Vervang `geom` door de naam van het geometrieveld in je dataset.
@@ -477,7 +475,7 @@ Tot een schaal van 1:500.000 zie je de vlakken. Zoom je verder uit, dan krijgt e
     - Een vlak dat uit meerdere delen bestaat (multipolygoon) krijgt een punt per deel.
     - Heel kleine vlakken kunnen bij ver uitzoomen ontbreken.
     - `geometry` werkt alleen bij de symbolen `Mark` en `Text`.
-    - Beschikbaar vanaf MapGallery versie [invullen].
+    - Beschikbaar vanaf MapGallery versie 8.1.
 
 ### 3D vlakken
 ```json
