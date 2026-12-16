@@ -423,6 +423,62 @@ Deze techniek is vooral handig bij datasets met veel polygonen, zoals gebouwen o
 
     Deze werkwijze werkt alleen als de dataset zowel vlakken als punten bevat van dezelfde objecten.
 
+    Bevat je dataset alleen vlakken? Gebruik dan [Vlakken als punt tonen met geometry](#vlakken-als-punt-tonen-met-geometry).
+
+### Vlakken als punt tonen met geometry
+```json
+{
+  "rules": [
+    {
+      "name": "Vlak",
+      "symbolizers": [
+        {
+          "kind": "Fill",
+          "color": "darkblue",
+          "opacity": 1,
+          "outlineColor": "white",
+          "outlineWidth": 1,
+          "outlineOpacity": 1
+        }
+      ],
+      "scaleDenominator": { "max": 500000 }
+    },
+    {
+      "name": "Punt",
+      "symbolizers": [
+        {
+          "kind": "Mark",
+          "color": "darkblue",
+          "radius": 7,
+          "strokeColor": "white",
+          "strokeWidth": 1,
+          "strokeOpacity": 1,
+          "wellKnownName": "circle",
+          "geometry": { "name": "centroid", "args": [{ "name": "property", "args": ["geom"] }] }
+        }
+      ],
+      "scaleDenominator": { "min": 500000 }
+    }
+  ]
+}
+```
+
+<!-- TODO: afbeelding -->
+
+Bevat je dataset alleen vlakken? Dan kun je die vlakken bij uitzoomen toch als punten tonen. Je hebt dan geen aparte puntdata nodig. Met de eigenschap `geometry` geef je aan dat het symbool niet op het vlak zelf getekend wordt, maar als punt.
+
+Tot een schaal van 1:500.000 zie je de vlakken. Zoom je verder uit, dan krijgt elk vlak één punt. Vervang `geom` door de naam van het geometrieveld in je dataset.
+
+!!! note
+
+    MapGallery tekent het punt op een plek binnen het vlak. Dat is niet altijd precies het zwaartepunt (centroid), maar het punt valt zo nooit buiten een vlak met een onregelmatige vorm.
+
+    - Een groot vlak kan op de rand van twee kaarttegels een extra punt krijgen.
+    - Een vlak dat uit meerdere delen bestaat (multipolygoon) krijgt een punt per deel.
+    - Heel kleine vlakken kunnen bij ver uitzoomen ontbreken.
+    - `geometry` werkt alleen bij de symbolen `Mark` en `Text`.
+    - Beschikbaar vanaf MapGallery versie [invullen].
+
 ### 3D vlakken
 ```json
 {
