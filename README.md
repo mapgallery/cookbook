@@ -68,6 +68,6 @@ This repository is licensed under the Creative Commons Attribution-ShareAlike 4.
 
 ---
 
-For more information, visit MapGallery's main website or contact us at info@mapgallery.eu.
+For more information, visit MapGallery's [main website](https://mapgallery.eu) or contact us at info@mapgallery.eu.
 
 This README provides a structured introduction to the project, its purpose, installation steps, usage instructions, and contribution guidelines, ensuring that both developers and users can easily find relevant information.
